@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>關於 Shanna</title>
+<meta name="claude:search" content="個人網站的關於我頁面：一位企業人才發展管理師的背景、學經歷、專業認證，以及她寫作的主題與方法。墨藍與米白配色、宋體標題、時間軸式經歷。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html">Shanna<b>．</b>學習地圖</a>
+<nav aria-label="主選單"><a href="index.html">首頁</a><a href="about.html" aria-current="page">關於我</a><a href="articles.html">文章</a><a class="sub-btn" href="index.html#newsletter">訂閱電子報</a></nav>
+</div></header>
+
+<style>
+.ab .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:56px;align-items:center}
+.ph{aspect-ratio:4/5;max-width:380px;width:100%;justify-self:center;border-radius:16px;background:var(--band);border:1.5px dashed var(--muted);display:grid;place-items:center;color:var(--muted);font-size:15px;text-align:center;padding:24px}
+.ab p+p{margin-top:16px}
+</style>
+<section class="band ab grid"><div class="wrap">
+<div>
+<p class="eb">ABOUT</p>
+<h1>我是 Shanna，<br>在企業做人才發展。</h1>
+<div class="bar"></div>
+<p>我是張瑜萱，大家叫我 Shanna。現在在企業擔任人才發展管理師，日常工作是課程設計、主管培育、學習推廣，也做數位學習工具和內部溝通。</p>
+<p>念人資研究所時養成一個習慣：動手之前，先問一句<span class="mk">研究怎麼說？</span>進到企業後才發現，很多研究結論在現場要轉個彎才用得上。這個網站，就是我記錄那個「轉彎」的地方。</p>
+</div>
+<div class="ph">這裡放你的照片<br>建議 4:5 直式，自然光</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="center"><p class="eb">BACKGROUND</p><h2>一路走來</h2></div>
+<style>.tlx{max-width:760px;margin:48px auto 0;list-style:none;padding:0}.tlx li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}.tlx li:last-child{border:0}.tlx time{font-weight:700;color:var(--head)}.tlx span{display:block;font-size:15px;color:var(--muted)}</style>
+<ol class="tlx card" id="tl" style="padding:8px 32px"></ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="center"><p class="eb">CREDENTIALS</p><h2>專業認證</h2></div>
+<div class="cards" id="cr" style="margin-top:48px"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap center" style="max-width:760px">
+<p class="eb">WHAT I WRITE</p>
+<h2>我寫什麼、怎麼寫</h2>
+<div class="bar"></div>
+<p style="text-align:left">我關心的是：學習地圖怎麼畫才有人用、職能怎麼變成課程、新手主管需要什麼支持，以及員工想要的職涯成長。每篇文章都走同樣的四步：拆出一個主題、挑關鍵研究、看清楚結論的條件，最後回到現場對照，提出我的觀點。研究有限制的地方，我會直接寫出來。</p>
+<p style="margin-top:28px"><a class="tl" href="articles.html">讀文章 →</a></p>
+</div></section>
+
+<section class="band news"><div class="wrap center" style="max-width:760px">
+<p class="eb">CONTACT</p>
+<h2>想聊聊學習地圖？</h2>
+<p style="margin-top:16px">歡迎來信交流，或在社群上找到我。</p>
+<p style="margin-top:24px;color:#fff">Email：待補　｜　Threads：待補　｜　Instagram：待補</p>
+</div></section>
+
+<footer><div class="wrap"><p><span class="logo">Shanna<b>．</b>學習地圖</span>　把研究翻成現場用得上的做法。</p><p>© 2026</p></div></footer>
+
+<script>{
+const L=[["2026","企業內部優良講師","獲選年度優良講師"],["2024／6 起","人才發展管理師","課程設計、主管培育、學習推廣、數位學習工具"],["2022–2023","斯洛伐克交換學生","一學期的海外學習"],["研究所","國立中山大學 人力資源管理研究所","碩士"],["大學","元智大學 國際企業學系","學士"]];
+document.getElementById('tl').innerHTML=L.map(x=>`<li><time>${x[0]}</time><div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join('');
+const C=[["Hogan 測評認證","2025","人格與領導潛能測評的施測與解讀"],["訓練規劃暨執行管理師","2024","訓練需求分析、規劃到成效評估"],["企業內部講師認證","2024","完成內部講師培訓與認證"],["HR 教練課程","結業","以教練式對話支持員工發展"]];
+document.getElementById('cr').innerHTML=C.map(c=>`<div class="card"><p class="tag">${c[1]}</p><h3>${c[0]}</h3><p style="font-size:15px;margin-top:8px">${c[2]}</p></div>`).join('');
+}</script>
+</body>
+</html>

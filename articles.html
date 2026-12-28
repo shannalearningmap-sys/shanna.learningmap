@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文章列表</title>
+<meta name="claude:search" content="個人網站的文章列表頁，依學習地圖、職能模型、主管培育、職涯發展四個主題分類，可以用按鈕篩選。墨藍與米白配色、白卡片列表，第一批文章準備中。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html">Shanna<b>．</b>學習地圖</a>
+<nav aria-label="主選單"><a href="index.html">首頁</a><a href="about.html">關於我</a><a href="articles.html" aria-current="page">文章</a><a class="sub-btn" href="index.html#newsletter">訂閱電子報</a></nav>
+</div></header>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.chips button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--head);background:transparent;color:var(--head);font:700 15px var(--sans);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--head);color:var(--page)}
+.list{display:grid;gap:20px;max-width:860px;margin:48px auto 0}
+.list .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.list h3 a{text-decoration:none;color:var(--head)}
+.list p.x{font-size:15px;line-height:1.75;margin-top:6px}
+.empty{text-align:center;padding:48px 32px}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
+</style>
+<section class="band grid"><div class="wrap">
+<div class="center"><p class="eb">ARTICLES</p><h1>文章</h1><div class="bar"></div><p>研究怎麼說、現場怎麼做，每篇都附一個可以帶走的做法。</p></div>
+<div class="chips" id="chips" role="group" aria-label="依主題篩選"></div>
+<div class="list" id="list"></div>
+</div></section>
+
+<section class="band news"><div class="wrap center" style="max-width:760px">
+<h2>新文章上線時，第一個知道。</h2>
+<p style="margin-top:16px">每週一封：一個研究、一個現場、一個做法。</p>
+<p style="margin-top:28px"><a class="btn" href="index.html#newsletter">訂閱電子報</a></p>
+</div></section>
+
+<footer><div class="wrap"><p><span class="logo">Shanna<b>．</b>學習地圖</span>　把研究翻成現場用得上的做法。</p><p>© 2026</p></div></footer>
+
+<script>{
+// 新增文章：在 A 加一筆 [主題代號, 標題, 日期, 摘要, 連結]
+const TOP=[["all","全部"],["map","學習地圖"],["competency","職能模型"],["leader","主管培育"],["career","職涯發展"]];
+const A=[["map","文章範本：學習地圖做了，為什麼沒人用？","範本","這是文章頁的版型範本，正式文章上線後會換成真的內容。","article.html"]];
+const chips=document.getElementById('chips'),list=document.getElementById('list');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(){const k=TOP.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'all';
+chips.innerHTML=TOP.map(t=>`<button type="button" data-k="${t[0]}" aria-pressed="${t[0]===k}">${t[1]}</button>`).join('');
+const r=A.filter(a=>k==='all'||a[0]===k),name=TOP.find(t=>t[0]===k)[1];
+list.innerHTML=r.length?r.map(a=>`<article class="card"><div><p class="tag">${esc(TOP.find(t=>t[0]===a[0])[1])}｜${esc(a[2])}</p><h3><a href="${esc(a[4])}">${esc(a[1])}</a></h3><p class="x">${esc(a[3])}</p></div><a class="tl" href="${esc(a[4])}">讀全文 →</a></article>`).join('')+'<p class="note">目前只有版型範本，第一批文章準備中。</p>'
+:`<div class="card empty"><h3>「${name}」的第一篇文章準備中</h3><p class="sub">訂閱電子報，上線時會通知你。</p></div>`}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.k==='all'?'':b.dataset.k});
+addEventListener('hashchange',show);show();
+}</script>
+</body>
+</html>

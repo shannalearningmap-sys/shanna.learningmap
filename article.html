@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文章範本</title>
+<meta name="claude:search" content="個人網站的單篇文章版型範本：標題、分類與日期、引言、研究怎麼說、現場怎麼做、我的觀點、可以帶走的做法與參考資料。窄欄閱讀版面，宋體標題，墨藍與米白配色。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+<a class="logo" href="index.html">Shanna<b>．</b>學習地圖</a>
+<nav aria-label="主選單"><a href="index.html">首頁</a><a href="about.html">關於我</a><a href="articles.html" aria-current="page">文章</a><a class="sub-btn" href="index.html#newsletter">訂閱電子報</a></nav>
+</div></header>
+
+<style>
+.art{max-width:720px;margin:0 auto;padding:0 max(24px,4vw)}
+.head{padding-block:clamp(56px,8vw,96px) 40px}
+.meta{font-size:14px;color:var(--muted);margin-top:4px}
+.note{font-size:13px;color:var(--muted);background:var(--band);border-radius:8px;padding:10px 14px;margin-bottom:28px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;padding:16px 0;border-block:1px solid var(--rule);margin-bottom:8px}
+.toc a{color:var(--muted);text-decoration:none}.toc a:hover{color:var(--head)}
+.body{padding-bottom:80px}
+.body h2{font-size:26px;margin:56px 0 18px}
+.body p+p{margin-top:18px}
+.intro{font-size:19px;line-height:1.9;color:var(--head);margin-top:32px}
+blockquote{margin:28px 0;padding:20px 24px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);font-family:var(--serif);font-size:19px;color:var(--head);line-height:1.7}
+blockquote cite{display:block;font:400 14px var(--sans);color:var(--muted);margin-top:8px;font-style:normal}
+.take{margin-top:56px;background:var(--navy);color:#C9D1E0;border-radius:16px;padding:32px}
+.take h2{color:#fff;margin:0 0 12px;font-size:24px}
+.take ol{margin:0;padding-left:1.4em}.take li+li{margin-top:8px}.take b{color:#fff}
+.ref{font-size:14px;line-height:1.8;color:var(--muted);padding-left:1.4em}
+.ref li+li{margin-top:8px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:32px;border-top:1px solid var(--rule);margin-top:48px}
+</style>
+
+<article>
+<div class="grid"><header class="art head">
+<p class="note">這是文章頁的版型範本。每一段的文字說明這一段要寫什麼，正式發文時換成真的內容。</p>
+<p class="tag">學習地圖｜2026 年 12 月｜閱讀約 6 分鐘</p>
+<h1>學習地圖做了，為什麼沒人用？</h1>
+<div class="bar"></div>
+<p class="meta">文／Shanna</p>
+</header></div>
+
+<div class="art body">
+<nav class="toc" aria-label="本文段落"><a href="#research">研究怎麼說</a><a href="#field">現場怎麼做</a><a href="#view">我的觀點</a><a href="#take">可以帶走的做法</a><a href="#ref">參考資料</a></nav>
+
+<p class="intro">引言用一個現場問題開場，讓 HR 一讀就覺得「這就是我遇到的」。兩三句就好，最後一句帶出這篇要回答的問題。</p>
+
+<h2 id="research">研究怎麼說</h2>
+<p>介紹一到兩篇關鍵研究：誰做的、研究了誰、發現了什麼。用白話寫，不翻譯原文段落。第一次提到研究時，寫出作者和年份。</p>
+<p>研究的重要結論可以用<span class="mk">螢光筆底標</span>標出來，一段最多一個。</p>
+<blockquote>引用框用來放一句最關鍵的發現，用自己的話改寫，或只引一句 15 字以內的原文。<cite>作者（年份）</cite></blockquote>
+<p>最後老實寫出這個研究的限制：樣本是誰、在什麼條件下成立、台灣企業要注意什麼。</p>
+
+<h2 id="field">現場怎麼做</h2>
+<p>把研究放回企業現場：一般公司通常怎麼做、常卡在哪裡。可以用你自己經手過的情境，去掉公司和人名等可辨識的細節。</p>
+
+<h2 id="view">我的觀點</h2>
+<p>研究和現場之間的落差在哪裡，你怎麼看。這是讀者最想讀的一段，也是你和其他整理文的差別。</p>
+
+<section class="take" id="take">
+<h2>可以帶走的做法</h2>
+<ol><li><b>一個具體動作。</b>下週就能試的事。</li><li><b>一個要問自己的問題。</b>幫讀者檢查自己的現況。</li><li><b>一個可以用的工具或範本。</b>如果有的話。</li></ol>
+</section>
+
+<h2 id="ref">參考資料</h2>
+<ol class="ref"><li>作者（年份）。文章標題。期刊名稱，卷（期），頁碼。DOI 或連結</li><li>新聞或報告：發布單位（年份）。標題。連結</li></ol>
+
+<div class="next"><a class="tl" href="articles.html">← 回到文章列表</a><a class="tl" href="index.html#newsletter">訂閱電子報 →</a></div>
+</div>
+</article>
+
+<footer><div class="wrap"><p><span class="logo">Shanna<b>．</b>學習地圖</span>　把研究翻成現場用得上的做法。</p><p>© 2026</p></div></footer>
+</body>
+</html>
